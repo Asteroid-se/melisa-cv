@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melisa Doğa Baruğ - Dijital CV</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* TEMEL AYARLAR */
+        :root {
+            --primary-color: #D32F2F; /* İstenilen Kırmızı Tonu */
+            --secondary-color: #ffffff; /* Beyaz */
+            --bg-color: #f0f2f5; /* Çok açık gri arka plan (Göz yormaz) */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08); /* Yumuşak gölge */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ANA KAPLAYICI (CONTAINER) */
+        .cv-container {
+            width: 100%;
+            max-width: 800px;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* KART TASARIMI (Google Material / Apple Style) */
+        .card {
+            background: var(--secondary-color);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px); /* Üzerine gelince hafif yükselme */
+        }
+
+        /* HEADER & PROFİL ALANI */
+        .header-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .avatar-circle {
+            width: 120px;
+            height: 120px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.4);
+            border: 4px solid white;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .summary-text {
+            color: var(--text-light);
+            max-width: 600px;
+            font-style: italic;
+        }
+
+        /* BÖLÜM BAŞLIKLARI */
+        h2 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        h2 i {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        /* LİSTE TASARIMLARI */
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-list li i {
+            color: var(--primary-color);
+            margin-top: 5px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .info-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .info-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ETİKETLER (Yetenekler/Hobiler için) */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: #ffebee; /* Açık kırmızı */
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* İLETİŞİM BUTONLARI */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: #b71c1c; /* Daha koyu kırmızı */
+        }
+
+        /* MOBİL UYUMLULUK (RESPONSIVE) */
+        @media (max-width: 600px) {
+            .contact-grid {
+                grid-template-columns: 1fr; /* Mobilde alt alta */
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+        
+        <header class="card header-card">
+            <div class="avatar-circle">MDB</div>
+            <h1>Melisa Doğa Baruğ</h1>
+            <div class="subtitle">Bilişim Teknolojileri Öğrencisi</div>
+            <p class="summary-text">"Çalışkan, kendini kodlamaya adamış, yeni teknolojileri öğrenmeye hevesli bir bilişim öğrencisi."</p>
+        </header>
+
+        <section class="card">
+            <h2><i class="fa-solid fa-graduation-cap"></i> Eğitim Bilgileri</h2>
+            <ul class="info-list">
+                <li>
+                    <i class="fa-solid fa-school"></i>
+                    <div class="info-content">
+                        <h3>Kurttepe MTAL</h3>
+                        <p>Bilişim Teknolojileri Alanı</p>
+                        <p>11. Sınıf Öğrencisi</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2><i class="fa-solid fa-trophy"></i> Projeler & Başarılar</h2>
+            <ul class="info-list">
+                <li>
+                    <i class="fa-solid fa-rocket"></i>
+                    <div class="info-content">
+                        <h3>Teknofest & MEB Robot Yarışmaları</h3>
+                        <p>Robotik kodlama alanında takım çalışması ve proje geliştirme.</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-microchip"></i>
+                    <div class="info-content">
+                        <h3>TÜBİTAK Projeleri</h3>
+                        <p>Bilimsel araştırma ve proje sunum süreçleri.</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-globe"></i>
+                    <div class="info-content">
+                        <h3>e-Twinning</h3>
+                        <p>Uluslararası proje ortaklıkları ve dijital iş birliği.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2><i class="fa-solid fa-heart"></i> Hobiler & İlgi Alanları</h2>
+            <div class="tags">
+                <span class="tag"><i class="fa-solid fa-laptop-code"></i> Kodlama</span>
+                <span class="tag"><i class="fa-solid fa-person-swimming"></i> Yüzme</span>
+                <span class="tag"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Masa Tenisi</span>
+            </div>
+        </section>
+
+        <footer class="card">
+            <h2><i class="fa-solid fa-address-card"></i> İletişim</h2>
+            <div class="contact-grid">
+                <a href="tel:05330168911" class="contact-btn">
+                    <i class="fa-solid fa-phone"></i> Ara
+                </a>
+                <a href="mailto:camm2653@gmail.com" class="contact-btn">
+                    <i class="fa-solid fa-envelope"></i> E-Posta Gönder
+                </a>
+            </div>
+            <div style="margin-top: 15px; text-align: center; color: #666; font-size: 0.9rem;">
+                <p>0533 016 89 11 | camm2653@gmail.com</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
